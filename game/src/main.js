@@ -51,11 +51,11 @@ async function onEndTurn() {
 }
 function finish() {
   const win = g.over === 'win';
-  $('end-emoji').textContent = win ? '🏆' : '🌊';
-  $('end-title').textContent = win ? 'VICTORY!' : 'THE TIDE TAKES YOU';
+  $('end-emoji').textContent = win ? '🏆' : '⚓';
+  $('end-title').textContent = win ? 'VICTORY!' : 'THE HARBOR FALLS';
   $('end-title').className = win ? 'win' : 'loss';
   $('end-text').textContent = win
-    ? `Captain Mire's hull breaks in round ${g.round}. The harbour is yours, Tidecaller!`
+    ? `Captain Mire's hull breaks in round ${g.round}. The harbor is yours, Harborwarden!`
     : `Mire sinks you in round ${g.round} with ${g.foe.life} ❤ to spare. Shuffle up and take revenge.`;
   $('end-stats').innerHTML =
     `<div><b>${g.round}</b><span>rounds</span></div><div><b>${g.stats.played}</b><span>cards played</span></div>` +
@@ -94,10 +94,10 @@ if (shot === 'table' || shot === 'win' || shot === 'loss') {
   g.you.energy = 5; g.you.maxEnergy = 6; g.foe.energy = 0; g.foe.maxEnergy = 6;
   g.you.hand = ['undertow', 'breaker', 'sap', 'spark', 'tailwind'].map(id => ({ ...byId[id] }));
   g.foe.hand = g.foe.hand.slice(0, 4);
-  g.you.suitsThisTurn = { wave: 1 };
+  g.you.suitsThisTurn = { harbor: 1 };
   g.lastPlayed = { card: { ...byId['cannon'] }, side: 'foe' };
   g.intent = 'attack';
-  say(g, 'Mire plays 🔥 Ember Cannon — 4 damage!'); say(g, '✦ Combo armed: one more 🌊 Wave hits +2.');
+  say(g, 'Mire plays 🔥 Ember Cannon — 4 damage!'); say(g, '✦ Combo armed: one more ⚓ Harbor hits +2.');
   show('table'); render(g, onPlay);
   if (shot === 'win') { g.foe.life = 0; g.over = 'win'; g.stats = { played: 14, combos: 4, damage: 23 }; render(g, onPlay); finish(); }
   if (shot === 'loss') { g.you.life = 0; g.foe.life = 6; g.over = 'loss'; g.stats = { played: 11, combos: 2, damage: 14 }; render(g, onPlay); finish(); }

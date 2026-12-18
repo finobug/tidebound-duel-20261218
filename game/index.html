@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tidebound Duel — a card duel on the rising tide</title>
+<title>Harborbound Duel — a card duel for the contested harbor</title>
 <link rel="stylesheet" href="src/style.css">
 </head>
 <body>
@@ -13,14 +13,14 @@
   <!-- ======= TITLE ======= -->
   <section id="title-screen" class="screen">
     <div class="title-fan" id="title-fan" aria-hidden="true"></div>
-    <p class="kicker">A DUEL OF TIDES · YOU vs CAPTAIN MIRE</p>
-    <h1>TIDEBOUND<br><span>DUEL</span></h1>
-    <p class="tagline">Spend tide-energy, chain suits into combos, read the Captain's
+    <p class="kicker">A DUEL FOR THE HARBOR · YOU vs CAPTAIN MIRE</p>
+    <h1>HARBORBOUND<br><span>DUEL</span></h1>
+    <p class="tagline">Spend harbor surge, chain suits into combos, read the Captain's
       intent — and sink her hull from <b>26 ❤</b> to zero before she sinks yours.</p>
     <button id="start-btn" class="big-btn">▶ &nbsp;Start the duel</button>
     <div class="howto">
       <div><b>🖱 Click / 1–5</b><span>play a card from your hand</span></div>
-      <div><b>🌊 Tide energy</b><span>grows +1 every round, refills each turn</span></div>
+      <div><b>⚡ Harbor surge</b><span>grows +1 every round, refills each turn</span></div>
       <div><b>✦ Suit combo</b><span>2nd card of a suit in one turn hits +2 harder</span></div>
       <div><b>👁 Read intent</b><span>Mire telegraphs her next move — shield in time</span></div>
       <div><b>Space</b><span>end turn &nbsp;·&nbsp; <b>R</b> restart &nbsp;·&nbsp; <b>M</b> mute</span></div>
@@ -35,7 +35,7 @@
         <div class="life-track"><div class="life-fill foe-fill" id="foe-life-fill"></div>
         <span class="life-num" id="foe-life">20 ❤</span></div></div>
       <div class="stat" id="foe-shield">🛡 0</div>
-      <div class="stat" id="foe-energy">🌊 0/3</div>
+      <div class="stat" id="foe-energy">⚡ 0/3</div>
       <div class="stat" id="foe-deck">🂠 19</div>
     </header>
 
@@ -45,7 +45,7 @@
       <div id="played-pile"><div class="pile-label">LAST PLAYED</div><div id="last-card" class="mini-slot">—</div></div>
       <div id="banner"><div id="round-label">ROUND 1</div><div id="turn-label">Your turn</div>
         <div id="combo-meter"></div><div id="log"></div></div>
-      <div id="you-pile"><div class="pile-label">YOUR DECK</div><div id="deck-card" class="mini-slot deck-back">🌊</div>
+      <div id="you-pile"><div class="pile-label">YOUR DECK</div><div id="deck-card" class="mini-slot deck-back">⚓</div>
         <div id="deck-count"></div></div>
     </div>
 
@@ -53,11 +53,11 @@
 
     <footer id="you-bar" class="fighter you">
       <div class="avatar you-av">🧭</div>
-      <div class="who"><div class="name">You, the Tidecaller</div>
+      <div class="who"><div class="name">You, the Harborwarden</div>
         <div class="life-track"><div class="life-fill you-fill" id="you-life-fill"></div>
         <span class="life-num" id="you-life">20 ❤</span></div></div>
       <div class="stat" id="you-shield">🛡 0</div>
-      <div class="stat energy" id="you-energy">🌊 3/3</div>
+      <div class="stat energy" id="you-energy">⚡ 3/3</div>
       <button id="end-btn" class="end-btn">End turn ⏎</button>
     </footer>
   </section>

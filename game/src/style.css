@@ -1,4 +1,4 @@
-/* style.css — Tidebound Duel: deep-sea table, glowing suit cards, readable at thumbnail size. */
+/* style.css — Harborbound Duel: deep-sea table, glowing suit cards, readable at thumbnail size. */
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,'Times New Roman',serif;color:#eaf6ff;min-height:100vh;overflow-x:hidden;
   background:radial-gradient(1100px 600px at 50% -10%,#155e8a 0%,#0a3552 45%,#04182b 100%)}
@@ -61,7 +61,7 @@ h1 span{color:#ffd166;text-shadow:0 4px 0 #7a4a0b,0 10px 34px #ffb70366}
 .card.dim{filter:saturate(.45) brightness(.82)}
 .card.back{background:linear-gradient(160deg,#0e5a8a,#06283f 70%);border-color:#ffd166;
   align-items:center;justify-content:center;gap:8px;color:#bdeaff}
-.back-art{font-size:46px}.back-name{letter-spacing:.3em;font-size:11px;font-weight:bold;color:#ffd166}
+.back-art{font-size:46px}.back-name{letter-spacing:.08em;font-size:9px;font-weight:bold;color:#ffd166}
 
 /* ---------- table ---------- */
 .fighter{display:flex;align-items:center;gap:14px;background:#04182bd9;border:1.5px solid #2fb7ff66;

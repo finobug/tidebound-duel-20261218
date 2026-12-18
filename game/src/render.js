@@ -5,13 +5,13 @@ const $ = id => document.getElementById(id);
 
 export function cardEl(card, { faceUp = true, playable = false, key = '', small = false } = {}) {
   const el = document.createElement('div');
-  if (!faceUp) { el.className = 'card back'; el.innerHTML = '<div class="back-art">🌊</div><div class="back-name">TIDEBOUND</div>'; return el; }
+  if (!faceUp) { el.className = 'card back'; el.innerHTML = '<div class="back-art">⚓</div><div class="back-name">HARBORBOUND</div>'; return el; }
   const s = SUITS[card.suit];
   el.className = 'card' + (playable ? ' playable' : ' dim') + (small ? ' small' : '');
   el.style.setProperty('--suit', s.color); el.style.setProperty('--suit-dark', s.dark);
   el.title = `${card.name} — ${card.text}`;
   el.innerHTML = `
-    <div class="card-top"><span class="cost" title="tide-energy cost">${card.cost}</span>
+    <div class="card-top"><span class="cost" title="harbor surge cost">${card.cost}</span>
       <span class="suit">${s.icon} ${s.label}</span>${key ? `<span class="key">${key}</span>` : ''}</div>
     <div class="card-art">${card.art}</div>
     <div class="card-name">${card.name}</div>
@@ -28,8 +28,8 @@ export function render(g, onPlay) {
   $('you-life-fill').style.width = (you.life / you.maxLife * 100) + '%';
   $('foe-shield').textContent = `🛡 ${foe.shield}`;
   $('you-shield').textContent = `🛡 ${you.shield}`;
-  $('foe-energy').textContent = `🌊 ${foe.energy}/${foe.maxEnergy}`;
-  $('you-energy').innerHTML = '🌊 ' + '●'.repeat(Math.max(0, you.energy)) +
+  $('foe-energy').textContent = `⚡ ${foe.energy}/${foe.maxEnergy}`;
+  $('you-energy').innerHTML = '⚡ ' + '●'.repeat(Math.max(0, you.energy)) +
     '○'.repeat(Math.max(0, you.maxEnergy - you.energy)) + ` ${you.energy}/${you.maxEnergy}`;
   $('foe-deck').textContent = `🂠 ${foe.deck.length}`;
   $('deck-count').textContent = `${you.deck.length} cards`;

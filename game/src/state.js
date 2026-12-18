@@ -1,4 +1,4 @@
-// state.js — duel state and rules: turns, tide-energy, suit combos, win/lose.
+// state.js — duel state and rules: turns, harbor surge, suit combos, win/lose.
 import { buildDeck, SUITS } from './cards.js';
 
 export function makeRng(seed) {
@@ -20,7 +20,7 @@ export function newDuel(seed = Date.now()) {
   };
   draw(g.you, 5); draw(g.foe, 5);
   g.intent = planIntent(g);
-  say(g, 'The tide rises. Your move, Tidecaller.');
+  say(g, 'The harbor bell rings. Your move, Harborwarden.');
   return g;
 }
 export function say(g, msg) { g.log = [msg, ...g.log].slice(0, 3); }
@@ -81,12 +81,12 @@ export function playCard(g, side, index) {
 
 export function beginTurn(g, side) {
   const f = g[side];
-  f.maxEnergy = Math.min(8, 2 + g.round);       // tide rises: 3,4,5,…8
+  f.maxEnergy = Math.min(8, 2 + g.round);       // surge grows: 3,4,5,…8
   f.energy = f.maxEnergy;
   f.suitsThisTurn = {};
   draw(f, 1);
   g.turn = side;
-  if (side === 'you') { g.intent = planIntent(g); say(g, `Round ${g.round} — your tide is ${f.energy}.`); }
+  if (side === 'you') { g.intent = planIntent(g); say(g, `Round ${g.round} — your harbor surge is ${f.energy}.`); }
 }
 export function endPlayerTurn(g) { beginTurn(g, 'foe'); }
 export function endFoeTurn(g) { g.round++; beginTurn(g, 'you'); }
